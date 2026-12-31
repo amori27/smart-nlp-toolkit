@@ -21,7 +21,7 @@ app = FastAPI(
     title=settings.app_name,
     version=settings.app_version,
     description=(
-        "A production-grade NLP microservice for sentiment analysis, "
+        "An NLP microservice for sentiment analysis, "
         "language detection, entity extraction, text summarization, "
         "and readability scoring — no external API keys required."
     ),

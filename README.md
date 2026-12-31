@@ -1,6 +1,6 @@
-# 🧠 Smart NLP Toolkit API
+# Smart NLP Toolkit API
 
-A **production-grade** FastAPI microservice for natural language processing — sentiment analysis, language detection, entity extraction, text summarization, and readability scoring. **Zero external API keys required**. Fully offline with trained ML models.
+A FastAPI microservice for natural language processing — sentiment analysis, language detection, entity extraction, text summarization, and readability scoring. **Zero external API keys required**. Fully offline with trained ML models.
 
 ---
 
@@ -17,7 +17,7 @@ A **production-grade** FastAPI microservice for natural language processing — 
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Option 1: Run locally with Python
 
@@ -59,7 +59,7 @@ docker run -p 8000:8000 ghcr.io/amori27/smart-nlp-toolkit:latest
 
 ---
 
-## 📖 API Reference
+## API Reference
 
 Base URL: `http://localhost:8000`
 
@@ -265,11 +265,11 @@ Run every analysis on your text in a single call.
 
 ---
 
-## 🌍 Real-World Use Cases
+## Real-World Use Cases
 
 This API is built to plug straight into real products. Below are practical scenarios, where each endpoint fits, and copy-paste examples.
 
-### 1. 📊 Customer Feedback Dashboard
+### 1. Customer Feedback Dashboard
 **Problem:** You collect thousands of reviews, support tickets, and survey responses. You need to know what customers feel at a glance.
 **Use endpoint:** `POST /analyze` (full analysis in one call)
 **Where it runs:** A cron job or queue worker that processes incoming feedback.
@@ -283,7 +283,7 @@ curl -X POST http://localhost:8000/analyze \
 
 ---
 
-### 2. 📩 Auto-Triage Support Inbox
+### 2. Auto-Triage Support Inbox
 **Problem:** Support emails pile up. You want to flag angry customers and route them to a priority queue.
 **Use endpoint:** `POST /sentiment`
 **Where it runs:** In your email webhook handler (SendGrid, Postmark, Gmail API).
@@ -304,7 +304,7 @@ async def triage_email(subject: str, body: str):
 
 ---
 
-### 3. 🌐 Multilingual Content Routing
+### 3. Multilingual Content Routing
 **Problem:** Your app receives user-generated content in many languages. You need to route Arabic posts to an Arabic moderator, Spanish to Spanish, etc.
 **Use endpoint:** `POST /language`
 **Where it runs:** Your content ingestion API.
@@ -318,7 +318,7 @@ curl -X POST http://localhost:8000/language \
 
 ---
 
-### 4. 📝 Lead Capture from Emails / Chats
+### 4. Lead Capture from Emails / Chats
 **Problem:** Sales reps get long email threads. You want to auto-extract every email address, phone number, meeting date, and dollar amount into your CRM.
 **Use endpoint:** `POST /entities`
 
@@ -331,7 +331,7 @@ curl -X POST http://localhost:8000/entities \
 
 ---
 
-### 5. 📰 News / Blog Summarization
+### 5. News / Blog Summarization
 **Problem:** You aggregate articles but readers want a 30-second version.
 **Use endpoint:** `POST /summarize`
 **Where it runs:** A worker that ingests RSS feeds or scraped content.
@@ -345,7 +345,7 @@ curl -X POST "http://localhost:8000/summarize?num_sentences=2" \
 
 ---
 
-### 6. 📚 Educational Platform — Reading-Level Checker
+### 6. Educational Platform — Reading-Level Checker
 **Problem:** An EdTech app wants to tag each lesson with a grade level so teachers can match content to students.
 **Use endpoint:** `POST /readability`
 
@@ -358,7 +358,7 @@ curl -X POST http://localhost:8000/readability \
 
 ---
 
-### 7. 🤖 Chatbot Preprocessing Layer
+### 7. Chatbot Preprocessing Layer
 **Problem:** Before your LLM/RAG bot answers, you want to (a) detect language to pick the right index, (b) extract any entity the user mentions, and (c) summarize long user prompts to save tokens.
 **Use endpoint:** `POST /analyze` as a pre-processing step.
 
@@ -380,11 +380,11 @@ pre = httpx.post("http://localhost:8000/analyze", json={"text": user_msg}).json(
 | **Serverless (AWS Lambda / GCP Cloud Run)** | Package the image and expose via HTTP | Low-traffic, event-driven workloads |
 | **On-prem API** | Run on a VM behind your firewall | Privacy-sensitive data (medical, legal) |
 
-> 💡 **Why no API keys?** Every analysis runs locally with trained models and rules. Your data never leaves your server — ideal for GDPR, HIPAA, or internal-only data.
+> **Why no API keys?** Every analysis runs locally with trained models and rules. Your data never leaves your server — ideal for GDPR, HIPAA, or internal-only data.
 
 ---
 
-## ⚠️ Errors You Might Encounter
+## Errors You Might Encounter
 
 | Error | HTTP Status | When It Happens | How to Fix |
 |---|---|---|---|
@@ -402,7 +402,7 @@ pre = httpx.post("http://localhost:8000/analyze", json={"text": user_msg}).json(
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Technology | Purpose |
 |---|---|
@@ -418,7 +418,7 @@ pre = httpx.post("http://localhost:8000/analyze", json={"text": user_msg}).json(
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 smart-nlp-toolkit/
@@ -451,7 +451,7 @@ smart-nlp-toolkit/
 
 ---
 
-## 🧪 Development
+## Development
 
 ```bash
 # Install dev dependencies
@@ -472,16 +472,16 @@ uvicorn app.main:app --reload
 
 ---
 
-## 📝 License
+## License
 
 This project is licensed under the **MIT License** — see [LICENSE](LICENSE) for details.
 
 ---
 
-## 👤 Author
+## Author
 
 **Amir Asaad** — AI / Python Engineer
 
-- 📧 amirasaadprog@gmail.com
-- 🔗 [LinkedIn](https://www.linkedin.com/in/amirasaad-ai)
-- 🐙 [GitHub](https://github.com/amori27)
+- amirasaadprog@gmail.com
+- [LinkedIn](https://www.linkedin.com/in/amirasaad-ai)
+- [GitHub](https://github.com/amori27)
